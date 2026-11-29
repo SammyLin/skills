@@ -38,8 +38,7 @@ Console labels below are as of late 2026. If a label has moved, say what to look
 
 - **Android package name**: the `applicationId` of the release build (not a `.debug` suffix).
 - **App nickname**: optional.
-- **Debug signing certificate SHA-1**: optional; needed only for Google Sign-In, phone auth or
-  Dynamic Links. Analytics and Crashlytics don't need it. Add the release / Play app signing SHA-1
+- **Debug signing certificate SHA-1**: optional; needed only for Google Sign-In or phone auth. Analytics and Crashlytics don't need it. Add the release / Play app signing SHA-1
   later in Project settings if one of those comes in.
 - **Register app** → **Download google-services.json**.
 
@@ -59,7 +58,7 @@ Pick one per app and write it in `tracking-plan.yaml` `meta.internal_user_policy
 |---|---|---|
 | Setup | A second Firebase project `<app>-dev` with its own apps; one config file per build config (`Debug` / `Release`, `src/debug` / `src/release`) | Only the project from step 1 |
 | Choose when | You will verify events in DebugView often, for a long time (several people, frequent tracking changes) | Default for a small personal app |
-| DebugView | Debug builds, any time | A Release-config build run locally with the debug flag below |
+| DebugView | Debug builds, any time | A Release-config build run locally (collection on) with the debug flag below |
 
 For (b), collection is off in:
 
@@ -109,7 +108,8 @@ The export goes to the **one GCP project where the owner keeps analytics for all
 each app's Firebase project. Cross-app reports and Looker Studio then read one place, and billing
 is one account.
 
-Before linking, in that GCP project: billing account attached, **BigQuery API** enabled (APIs &
+If the owner has no such project yet (first app), they create one first and reuse it for every
+later app. Before linking, in that GCP project: billing account attached, **BigQuery API** enabled (APIs &
 Services > Library), and the owner has Owner on the project and Editor or above on the GA4
 account. Without billing the export runs on the BigQuery sandbox (10 GB, tables expire): fine to
 try, not to keep.
@@ -154,8 +154,8 @@ Ask the owner for exactly these, then go on with SKILL.md step 0:
 3. Firebase project ID.
 4. GA4 property ID (Admin > Property details).
 5. BigQuery dataset name `analytics_<property id>` and the GCP project and region it is in.
-6. Done: retention 14 months, Developer traffic filter, budget alert, privacy labels (or which
-   are still open).
+6. Done or still open: retention 14 months, budget alert, privacy labels. The Developer traffic
+   filter (Active only after DebugView works) and key events (after events arrive) come later.
 
 Record 3–5 in `tracking-plan.yaml` `meta` (`firebase_project`, `ga4_property`, `bigquery_dataset`)
 so later sessions don't ask again. In a public repo, keep them out of the committed plan.

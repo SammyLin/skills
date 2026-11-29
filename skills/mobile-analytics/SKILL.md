@@ -35,7 +35,8 @@ Output in the app repo: `tracking-plan.yaml` (next to `DESIGN.md`), `Analytics.s
 - **No `GoogleService-Info.plist` / `google-services.json` yet** → give the owner the checklist in
   [firebase-setup.md](firebase-setup.md) (Firebase project, both apps, debug isolation, GA4
   settings, BigQuery export, store privacy labels). The owner clicks the consoles; you don't sign
-  in or create anything with the CLI. Continue only when they hand back its list.
+  in or create anything with the CLI. Ask the step-1 questions
+  meanwhile; write code only when they hand back its list.
 - Existing plan, `GoogleService-Info.plist` / `google-services.json` per build type, every
   `logEvent` / `setUserProperty` call on both platforms, Info.plist and manifest Firebase flags,
   GA4 custom definitions and key events, existing Explorations and Looker Studio reports. Live
