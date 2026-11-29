@@ -32,6 +32,11 @@ Output in the app repo: `tracking-plan.yaml` (next to `DESIGN.md`), `Analytics.s
 
 ## 0. Read what exists
 
+- **No `GoogleService-Info.plist` / `google-services.json` yet** → give the owner the checklist in
+  [firebase-setup.md](firebase-setup.md) (Firebase project, both apps, debug isolation, GA4
+  settings, BigQuery export, store privacy labels). The owner clicks the consoles; you don't sign
+  in or create anything with the CLI. Ask the step-1 questions
+  meanwhile; write code only when they hand back its list.
 - Existing plan, `GoogleService-Info.plist` / `google-services.json` per build type, every
   `logEvent` / `setUserProperty` call on both platforms, Info.plist and manifest Firebase flags,
   GA4 custom definitions and key events, existing Explorations and Looker Studio reports. Live
@@ -114,9 +119,10 @@ platform, app version, OS, device, country, language, first-user source / medium
   = false` in the manifest until consent.
 - App Store privacy label and Play Data safety list what the plan collects; update them in the
   same change.
-- Debug builds use their own Firebase project (a separate `GoogleService-Info.plist` /
-  `google-services.json` per build config). TestFlight / internal testers set `is_internal=true`;
-  every dashboard filters it.
+- Debug builds, simulators and tests never reach production data: either a separate dev Firebase
+  project (a config file per build config) or collection off outside release builds, test hosts
+  included ([firebase-setup.md](firebase-setup.md) step 3). TestFlight / internal testers set
+  `is_internal=true`; every dashboard filters it.
 
 ## 4. Implementation
 

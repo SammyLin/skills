@@ -6,6 +6,8 @@
 
 Dashboard 固定一組：健康度、獲客、啟用、留存、核心價值、營收、版本、資料品質，做在 GA4 探索和接 BigQuery 匯出的 Looker Studio（附查詢），每張圖都對到計畫裡的一個指標。`plan_check.py` 依 Firebase 的上限檢查計畫本身，也比對 iOS 和 Android 程式碼，某個平台漏埋或埋了計畫外的事件都會失敗。
 
+新 App 從零開始時，[`firebase-setup.md`](firebase-setup.md) 是給負責人自己在 console 照著點的清單：一個 App 一個 Firebase 專案、註冊 iOS 和 Android、不讓 Debug、模擬器和測試的資料進正式資料、GA4 資料保留和篩選器、BigQuery 匯出到共用的 GCP 專案，以及商店隱私標示。
+
 從 [`tracking-plan-template.yaml`](tracking-plan-template.yaml) 開始。可以和 [`mobile-app-design`](../mobile-app-design/) 一起用，它的主要流程就是漏斗。
 
 在 Claude Code 裡用 `/mobile-analytics`，或直接說「幫這個 App 規劃埋點」。
