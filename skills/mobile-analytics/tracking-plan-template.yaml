@@ -8,9 +8,11 @@ meta:
   updated: 2026-11-12
   owner: product
   destinations: [firebase]   # Firebase Analytics -> GA4 property -> BigQuery export
-  ga4_property: "123456789"  # BigQuery dataset analytics_123456789
+  firebase_project: pricewatch-app
+  ga4_property: "123456789"
+  bigquery_dataset: analytics-project.analytics_123456789   # <GCP project>.analytics_<property id>
   pii_policy: none
-  internal_user_policy: "Debug builds use the -dev Firebase project; TestFlight / internal testers set is_internal=true; every dashboard filters it"
+  internal_user_policy: "Debug, simulators and tests send nothing (firebase-setup.md option b); TestFlight / internal testers set is_internal=true; every dashboard filters it"
   core_value_event: alert_created
 
 identity:

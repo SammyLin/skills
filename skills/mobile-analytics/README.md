@@ -16,6 +16,11 @@ BigQuery export (queries included), each chart tied to a metric in the plan. `pl
 lints the plan against Firebase's limits and checks the iOS and Android code against it,
 so an event missing on one platform or added outside the plan fails the check.
 
+For a new app, [`firebase-setup.md`](firebase-setup.md) is the owner's console checklist from
+zero: one Firebase project per app, iOS and Android registration, keeping Debug builds, simulators
+and tests out of production data, GA4 retention and filters, the BigQuery export into one shared
+GCP project, and the store privacy labels.
+
 Start from [`tracking-plan-template.yaml`](tracking-plan-template.yaml). Pairs with
 [`mobile-app-design`](../mobile-app-design/), whose primary flows become the funnels.
 

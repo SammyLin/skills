@@ -28,7 +28,8 @@ Save the GA4 explorations with the same names and share them with the property.
 - **Data retention** (Admin > Data settings): 14 months, otherwise Explorations only reach 2 months
   back. BigQuery keeps everything.
 - **Internal traffic**: `is_internal` user property; a dashboard-level filter `is_internal != true`
-  in every exploration and Looker Studio page. Debug builds report to the -dev Firebase project.
+  in every exploration and Looker Studio page. Debug builds report to the -dev Firebase project or not at all
+  ([firebase-setup.md](firebase-setup.md) step 3).
 - **Reporting identity**: Google signals on causes thresholding (small rows hidden). For product
   dashboards use device-based or observed identity, or read from BigQuery.
 
