@@ -129,6 +129,16 @@ The rules come from testing 米粒學堂 (Taiwan App Store, iPhone) in AppTweak'
 | Description | 742 yellow · 904 yellow · 1039 green |
 | Summary | Texts 40% (name red, other three yellow) · Visuals 64% (5 screenshots green, video red) · Details 100% (Apple Watch red) · Overall 70; the script gives 38 / 64 / 100 / 67 |
 
+Second app, 好多事雷達 (Taiwan App Store, iPhone), 2026-11-30:
+
+| Field | Characters → light |
+|---|---|
+| Name | 13 red · 25 green |
+| Subtitle | 19 yellow · 26 green |
+| Promotional text | 0 yellow · 49 green |
+| Description | 1242 green |
+| Summary | Texts 50% · Visuals 64% (6 screenshots, no video) · Details 100% · Overall 73; the script gives 50 / 64 / 100 / 71 |
+
 When AppTweak shows a light or a score that disagrees with the script, add the data point to this
 table and adjust `aso_score.py` and section 3 together. Once Google Play has measured data, drop
 "provisional".
