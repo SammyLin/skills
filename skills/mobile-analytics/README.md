@@ -21,6 +21,10 @@ zero: one Firebase project per app, iOS and Android registration, keeping Debug 
 and tests out of production data, GA4 retention and filters, the BigQuery export into one shared
 GCP project, and the store privacy labels.
 
+Crashes and non-fatal errors go to Sentry (or Crashlytics when there is no Sentry org), never
+both: [`crash-reporting.md`](crash-reporting.md) covers the project, SDK, DSN, dSYM / mapping
+upload in the release script, consent and privacy labels.
+
 Start from [`tracking-plan-template.yaml`](tracking-plan-template.yaml). Pairs with
 [`mobile-app-design`](../mobile-app-design/), whose primary flows become the funnels.
 

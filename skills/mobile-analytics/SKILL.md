@@ -22,9 +22,10 @@ The owner decides what the business measures; you decide how it is named and wir
 - **Consumer (2C) apps**: the unit is one person on one device. No accounts, workspaces or seats.
   What matters: where people came from, whether they reach value on day 0, whether they come back,
   whether they pay.
-- **Firebase Analytics (GA4) is the destination**, with the BigQuery export on. Crashlytics for
-  crashes. Another vendor only if the owner already uses one; then the module in step 4 is the only
-  file that changes.
+- **Firebase Analytics (GA4) is the destination**, with the BigQuery export on. Crashes go to
+  **Sentry** when the owner already has a Sentry org (the default for these apps), otherwise
+  Crashlytics; never both. See [crash-reporting.md](crash-reporting.md). Another analytics vendor
+  only if the owner already uses one; then the module in step 4 is the only file that changes.
 
 Output in the app repo: `tracking-plan.yaml` (next to `DESIGN.md`), `Analytics.swift`,
 `Analytics.kt`, the GA4 / Looker Studio dashboards. Start from
@@ -77,7 +78,7 @@ list them under `auto_events`.
 | Variants are parameters | `share {method: line}`, not `share_line`. One sentence covers all variants → one event. |
 | Start + end only where people drop | Multi-step flows get begin/complete (+ `step` on a step event); single taps don't. |
 | Screens | Turn auto screen reporting off (`FirebaseAutomaticScreenReportingEnabled = NO` in Info.plist; `google_analytics_automatic_screen_reporting_enabled = false` manifest meta-data): SwiftUI reports `UIHostingController`. Log `screen_view {screen_name}` once per appearance, `screen_name` from the plan's screen map. |
-| Never | Scroll, keystroke, render, `button_clicked`, `api_called`, timers, errors (Crashlytics `recordError` / non-fatal instead). |
+| Never | Scroll, keystroke, render, `button_clicked`, `api_called`, timers, errors (Sentry `capture(error:)` or Crashlytics `recordError` instead; see [crash-reporting.md](crash-reporting.md)). |
 
 **Parameters**: snake_case, ≤ 40 chars; values ≤ 100 chars; ≤ 25 per event; `*_id`, `*_type`,
 `*_count`, `*_source`, `is_*` suffixes; every one `required: true|false`; closed sets are `enum`;

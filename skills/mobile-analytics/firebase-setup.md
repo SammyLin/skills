@@ -135,11 +135,11 @@ the plan adds a data type:
 
 - **App Store Connect > App Privacy**: for Firebase Analytics, typically Identifiers (Device ID:
   the app instance ID) and Usage Data (Product Interaction), plus Purchases if purchase events are
-  logged and Diagnostics (Crash Data) with Crashlytics. Purpose **Analytics** (and App
+  logged and Diagnostics (Crash Data, plus Performance Data with Sentry tracing) with Sentry or Crashlytics. Purpose **Analytics** (and App
   Functionality for crashes); **not linked to the user** unless the plan sets a user ID; **not used
   for tracking** unless the app uses the IDFA for ad attribution.
 - **Play Console > App content > Data safety**: App activity (App interactions), Device or other
-  IDs, App info and performance (Crash logs, Diagnostics) with Crashlytics, approximate location
+  IDs, App info and performance (Crash logs, Diagnostics) with Sentry or Crashlytics, approximate location
   (GA4 derives it from the IP); collected, not shared, encrypted in transit, purpose Analytics.
   Declare the advertising ID only if the manifest keeps it on.
 
