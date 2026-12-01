@@ -6,13 +6,13 @@ definition goes in the chart description, word for word.
 
 | Dashboard | Answers | Charts | Build in |
 |---|---|---|---|
-| Health | Is the app used and stable? | DAU / WAU / MAU, stickiness (DAU/MAU), new users, crash-free users. Split by platform. | GA4 Reports (user activity); Crashlytics |
+| Health | Is the app used and stable? | DAU / WAU / MAU, stickiness (DAU/MAU), new users, crash-free users. Split by platform. | GA4 Reports (user activity); Sentry Release Health or Crashlytics |
 | Acquisition | Which sources bring people who stay? | New users by first-user source / medium / campaign; day-0 activation and D7 core retention by source. Judge a source by D7, not by installs. | GA4 Explorations (free form, cohort); Looker Studio on BigQuery `traffic_source` |
 | Activation | Do new users reach value, and where do they drop? | Closed funnel first_open → tutorial_begin → steps → tutorial_complete → core value action, within 1 day. Day-0 activation by install day. Push opt-in by prompt source. | GA4 Funnel exploration |
 | Retention | Do they come back for value? | Cohort by install week, D1 / D7 / D30, return = core value action. Push return rate. | GA4 Cohort exploration (return criteria = the core event); Looker Studio on BigQuery for exact numbers |
 | Core value | How much value per user? | Core actions per active user, weekly; distribution (1, 2–5, 6+) per user. | GA4 Explorations; BigQuery for distributions |
 | Monetization | Does money come in, and from where? | Paywall → in_app_purchase funnel by paywall source; trial → paid; revenue. | GA4 Funnel exploration; revenue from Play Console / App Store Connect (or RevenueCat), not from client events |
-| Release | Did the last release help or hurt? | Version adoption; crash-free users, activation and core retention per `app_version`, latest vs previous. | Crashlytics (release view); Looker Studio on BigQuery for per-version funnels |
+| Release | Did the last release help or hurt? | Version adoption; crash-free users, activation and core retention per `app_version`, latest vs previous. | Sentry Release Health / Crashlytics (release view); Looker Studio on BigQuery for per-version funnels |
 | Data quality | Can we trust the rest? | Daily count per plan event per platform; events missing on one platform; share of events missing a required parameter. | Looker Studio on BigQuery |
 
 Put the Looker Studio pages in one report, one page per dashboard, named as in the plan.
