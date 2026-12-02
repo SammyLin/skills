@@ -1,0 +1,58 @@
+# TestFlight: every merge into main archives, signs and uploads. Tagging vX.Y(.Z) submits (appstore-submit.yml).
+# Build number = BUILD_BASE + commit count (git rev-list --count HEAD): the same commit always gets the
+# same number, so the submit job can find the build to attach from the tag alone.
+# Manual run: gh workflow run testflight.yml --ref <branch> (dry_run=true archives, signs and asks
+# App Store Connect to validate the IPA without uploading: the way to test a branch).
+name: TestFlight
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '!docs/aso/**'   # a What's New edit must ship a build, or its commit can't be tagged
+      - '**/*.md'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate only, don't upload
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 60
+    env:
+      BUILD_BASE: 0   # keep in step with asc.py
+      DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
+    steps:
+      - name: Disk space
+        run: |
+          free_gb=$(df -g "$HOME" | awk 'NR==2 {print $4}')
+          echo "free: ${free_gb}G"
+          if (( free_gb < 10 )); then echo "::error::only ${free_gb}G free; an archive needs 3-6G"; exit 1; fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0   # the build number needs the full commit count
+      - name: Archive, sign, upload
+        run: |
+          . "$HOME/.config/ci-runner/release-env.sh"   # ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, signing keychain
+          for name in ASC_KEY_ID ASC_ISSUER_ID; do
+            if [[ -n "${!name:-}" ]]; then printf '::add-mask::%s\n' "${!name}"; fi
+          done
+          export BUILD_NUMBER=$((BUILD_BASE + $(git rev-list --count HEAD)))
+          echo "build number: ${BUILD_NUMBER} (commit ${GITHUB_SHA:0:7})"   # braces: see SKILL.md
+          export DERIVED_DATA_PATH="$HOME/.cache/ci/DerivedData/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ios/release.sh   # must pass CURRENT_PROJECT_VERSION="$BUILD_NUMBER" to xcodebuild archive
+      - name: Clean up
+        if: always()
+        run: rm -rf "$HOME/.cache/ci/DerivedData/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
