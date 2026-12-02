@@ -1,4 +1,4 @@
-# SammyLin/skills
+# Agent skills
 
 [English](README.md) · 繁體中文
 

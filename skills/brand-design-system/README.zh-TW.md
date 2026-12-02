@@ -24,4 +24,4 @@ npx skills add SammyLin/skills -s brand-design-system --global
 
 品牌與基礎規範使用本 skill；完整原生 App 畫面與流程使用 mobile-app-design；實作後的版面跳動檢查使用 mobile-layout-stability。
 
-詳見 [SKILL.md](SKILL.md)、[需求訪談與插圖流程](references/discovery-and-illustrations.md)、[交付規範](references/delivery.md)與[實際案例](references/parkbird-example.md)。
+詳見 [SKILL.md](SKILL.md)、[需求訪談與插圖流程](references/discovery-and-illustrations.md)、[交付規範](references/delivery.md)與[實際案例](references/worked-example.md)。
