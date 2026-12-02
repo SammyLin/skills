@@ -1,0 +1,54 @@
+# App Store submit: pre-submit checks → create version → copy review contact → write store text →
+# wait for the build → attach → submit.
+# Release: tag the main commit you tried on TestFlight; the tag must equal v + MARKETING_VERSION:
+#   git tag v1.4 <commit> && git push origin v1.4
+# Manual run (latest main):
+#   gh workflow run appstore-submit.yml --ref main                 # read-only rehearsal, writes nothing
+#   gh workflow run appstore-submit.yml --ref main -f submit=true  # really write and submit
+name: App Store submit
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: Really write and submit (unchecked = read-only rehearsal)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: appstore-submit
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0   # commit count, and origin/main for the "tag is on main" check
+      - name: Check, write store text, submit
+        env:
+          # A tag push means submit; a manual run is read-only unless submit is ticked.
+          # ('0' is a non-empty string, so `cond && '0' || '1'` works.)
+          ASC_READ_ONLY: ${{ (github.ref_type == 'tag' || inputs.submit) && '0' || '1' }}
+          BUILD_BASE: 0   # keep in step with asc.py
+        run: |
+          . "$HOME/.config/ci-runner/release-env.sh"
+          for name in ASC_KEY_ID ASC_ISSUER_ID; do
+            if [[ -n "${!name:-}" ]]; then printf '::add-mask::%s\n' "${!name}"; fi
+          done
+          python3 -m venv "$RUNNER_TEMP/asc-venv"
+          "$RUNNER_TEMP/asc-venv/bin/pip" install -q cryptography
+          py="$RUNNER_TEMP/asc-venv/bin/python"
+          $py ios/scripts/release_check.py        # stops here on any failure
+          # GITHUB_ENV only reaches later steps, so compute the number again for this one
+          export BUILD_NUMBER=$((BUILD_BASE + $(git rev-list --count HEAD)))
+          $py ios/scripts/asc_submit.py --prepare
+          $py ios/scripts/asc_submit.py --submit
