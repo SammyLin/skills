@@ -142,8 +142,8 @@ def phone(state, bad=False):
     """state: 'loading' or 'loaded'. bad=True draws the usual mistakes into the loading state."""
     img = Image.new("RGB", (390 * S, 844 * S), BG)
     d = ImageDraw.Draw(img)
-    d.text((20 * S, 60 * S), "Deals", font=font(30), fill=INK)
-    d.text((20 * S, 100 * S), "Store prices - updated 07:00", font=font(13), fill=MUTED)
+    d.text((20 * S, 60 * S), "Shop", font=font(30), fill=INK)
+    d.text((20 * S, 100 * S), "Prices updated 07:00", font=font(13), fill=MUTED)
     controls = not (bad and state == "loading")  # bad: controls only appear after the data
     if controls:
         rr(d, (20, 128, 370, 174), 23, CHIP)
@@ -165,7 +165,7 @@ def phone(state, bad=False):
                 rr(d, (bx, top + by, bx + bw, top + by + bh), min(bh / 2, 6) if bh < 24 else 12, SKEL)
         else:
             rr(d, (32, top + 12, 124, top + 104), 12, "#D5DEE8")
-            d.text((136 * S, (top + 12) * S), ["Kirkland Mixed Nuts", "Corn Soup 6-pack", "Paper Towels 12 rolls", "Greek Yogurt 2kg", "Olive Oil 3L"][i], font=font(15), fill=INK)
+            d.text((136 * S, (top + 12) * S), ["Roasted Almonds 1kg", "Corn Soup 6-pack", "Paper Towels 12 rolls", "Greek Yogurt 2kg", "Olive Oil 3L"][i], font=font(15), fill=INK)
             d.text((136 * S, (top + 34) * S), "1.13 kg", font=font(13), fill=MUTED)
             d.text((136 * S, (top + 56) * S), "$399", font=font(22), fill=INK)
             rr(d, (136, top + 86, 206, top + 110), 12, CORAL)

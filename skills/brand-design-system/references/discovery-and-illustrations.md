@@ -26,7 +26,7 @@ Once the logo is approved, map real product needs to artwork. Suggested starting
 | mascot-wave | Welcome or guidance, if mascot exists | Transparent isolated character |
 | mascot-thinking | Help or discovery, if mascot exists | Transparent isolated character |
 
-Adapt to actual product flows. For example ParkBird could use a bird exploring a map, a bird at a theme park, an empty favorites illustration and a weather/offline illustration, all preserving the approved bird anatomy. For a non-mascot product replace character poses with consistent objects or scenes. Do not generate irrelevant imagery.
+Adapt to actual product flows. For example a travel app with a bird mascot could use the bird exploring a map, the bird at a landmark, an empty favorites illustration and a weather/offline illustration, all preserving the approved bird anatomy. For a non-mascot product replace character poses with consistent objects or scenes. Do not generate irrelevant imagery.
 
 ## Style lock and production
 Present the inventory and art direction for approval. Generate a representative sample referencing the approved brand asset. Confirm sample style before batch generation. Maintain consistent character proportions, palette, stroke, shading and perspective. Use text-free art, keep safe margins, and specify where UI copy will sit. Produce independent files in the intended aspect ratio, choose resolution based on actual display sizes (include 2x when useful), and verify alpha for isolated artwork. Do not claim an image has transparent background merely because it appears white.

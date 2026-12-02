@@ -118,7 +118,7 @@ notes, the user); never invent features to reach a character count.
 
 ## 6. Calibration
 
-The rules come from testing 米粒學堂 (Taiwan App Store, iPhone) in AppTweak's ASO Report on
+The rules come from testing an education app (Taiwan App Store, iPhone) in AppTweak's ASO Report on
 2026-11-30, using its "Test a new …" boxes:
 
 | Field | Characters → light |
@@ -129,7 +129,7 @@ The rules come from testing 米粒學堂 (Taiwan App Store, iPhone) in AppTweak'
 | Description | 742 yellow · 904 yellow · 1039 green |
 | Summary | Texts 40% (name red, other three yellow) · Visuals 64% (5 screenshots green, video red) · Details 100% (Apple Watch red) · Overall 70; the script gives 38 / 64 / 100 / 67 |
 
-Second app, 好多事雷達 (Taiwan App Store, iPhone), 2026-11-30:
+Second app, a shopping-deals app (Taiwan App Store, iPhone), 2026-11-30:
 
 | Field | Characters → light |
 |---|---|

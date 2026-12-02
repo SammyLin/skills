@@ -24,4 +24,4 @@ The workflow requires approval before image generation, identity approval before
 
 Use this skill for brand identity and foundations; use mobile-app-design for comprehensive native screen and flow design, and mobile-layout-stability for implementation-level layout checks.
 
-See [SKILL.md](SKILL.md), [discovery and illustration workflow](references/discovery-and-illustrations.md), [delivery conventions](references/delivery.md), and the [worked example](references/parkbird-example.md).
+See [SKILL.md](SKILL.md), [discovery and illustration workflow](references/discovery-and-illustrations.md), [delivery conventions](references/delivery.md), and the [worked example](references/worked-example.md).

@@ -56,7 +56,7 @@ Default deliverables:
 - `README.md`: scope, version, asset provenance, usage, approved versus proposed decisions, missing assets, and implementation instructions.
 - ZIP containing the above; additionally offer the standalone HTML.
 
-For JSON conventions and QA see `references/delivery.md`. For a real example see `references/parkbird-example.md`.
+For JSON conventions and QA see `references/delivery.md`. For a real example see `references/worked-example.md`.
 
 ## 8. Verify before delivery
 Confirm HTML contains the exact approved image and renders offline. Ensure token names and values match the HTML/CSS. Verify every delivered illustration opens, matches its manifest, has the intended transparency/background, follows approved style, and is previewed in the offline HTML. Check that missing assets are not represented as delivered. Verify relative asset paths in ZIP, parse JSON, test ZIP integrity, inspect responsive layout and interactions if browser tools exist, check text contrast and readable localization. Do not claim visual or accessibility tests that were not executed. Report any gaps (e.g. no vector source, pending icon, untested dark mode). Provide links only to files created and verified in the current session.

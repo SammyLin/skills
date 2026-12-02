@@ -1,0 +1,7 @@
+# Worked example: a travel-planning app with a bird mascot
+
+The workflow iterated from three logo concepts through user selection and corrections to a portable HTML guide and JSON tokens. The final reference was a cheerful yellow bird with a cream belly, orange beak and feet, navy outline and a blue cap, with a flight curve and destination imagery. The user preferred the original illustrated concept over a replacement abstract, airline-like bird. They asked for an English-only wordmark, then chose a two-color version, and corrected an unwanted orange patch on the bird's belly.
+
+The design system used the English name as the global identity and kept localized names (Chinese, Japanese, Korean) out of the logo. Target markets were several Asian countries. The mascot is used selectively so functional information stays prominent.
+
+Proposed brand tokens: navy #082D5D, red #F12B0B, yellow #FFD33D, sky #29A9ED, orange #FF9800, cream #FFF8E5. UI roles were kept separate from brand colors; typography 12/14/16/20/24/32, spacing 4/8/12/16/24/32/48, radius 8/12/16/24. Product components included search, country filters, loading/empty/error states and an illustrative discovery screen. The HTML embedded the actual PNG logo; vector artwork, an independent symbol, the app icon, a full character sheet and dark mode were listed as pending. These decisions are examples, not requirements for unrelated brands.
