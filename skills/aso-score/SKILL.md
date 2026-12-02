@@ -60,9 +60,9 @@ Green = 1, yellow = 0.5, red = 0.
 | Group | Element | Limit | Green | Yellow | Red |
 |---|---|---|---|---|---|
 | Texts | Name | 30 | ≥ 24 | 16–23 | ≤ 15 |
-| Texts | Subtitle | 30 | ≥ 26 | 1–25 | empty |
+| Texts | Subtitle | 30 | ≥ 26 | 13–25 | ≤ 12 |
 | Texts | Promotional text | 170 | ≥ 1 | empty | — |
-| Texts | Description | 4000 | ≥ 1000 | 1–999 | empty |
+| Texts | Description | 4000 | ≥ 1000 | 501–999 | ≤ 500 |
 | Visuals | Screenshots | 10 | ≥ 5 | 1–4 | 0 |
 | Visuals | Preview video | 3 | ≥ 1 | — | 0 |
 | Details | Size | — | ≤ 200 MB | > 200 MB (no cellular download) | — |
@@ -85,10 +85,20 @@ so it is not scored here. Do not suggest building a Watch app for the score.
 | Details | Size, ratings, versions | as iOS | | | |
 
 **Sub-scores and overall**
-- Texts and Details: mean of their elements × 100.
-- Visuals, iOS: screenshots × 0.64 + preview video × 0.36. Google Play: screenshots × 0.5 + promo
-  video × 0.25 + feature graphic × 0.25.
-- Overall: mean of the three sub-scores, rounded. Expect up to ±3 against what AppTweak shows.
+Each is a weighted sum × 100; an element that could not be read drops out and the rest are
+re-weighted.
+
+- Texts, iOS: name 0.2 · subtitle 0.4 · promotional text 0.2 · description 0.2. The subtitle counts
+  double: it is the best single text fix. Google Play (provisional): title 0.3 · short description
+  0.4 · full description 0.3.
+- Visuals, iOS: screenshots 0.64 · preview video 0.36. Google Play (provisional): screenshots 0.5 ·
+  promo video 0.25 · feature graphic 0.25.
+- Details: ratings 0.62 · size 0.19 · versions 0.19. An app with no ratings loses most of this group;
+  the fix is asking for ratings in the app, not copy.
+- Overall: texts 0.34 · visuals 0.27 · details 0.39.
+
+Fitted on three apps, these reproduce every AppTweak sub-score exactly and the overall score within
+1 point.
 
 ## 4. Checks that are not scored
 
@@ -138,6 +148,19 @@ Second app, a shopping-deals app (Taiwan App Store, iPhone), 2026-11-30:
 | Promotional text | 0 yellow · 49 green |
 | Description | 1242 green |
 | Summary | Texts 50% · Visuals 64% (6 screenshots, no video) · Details 100% · Overall 73; the script gives 50 / 64 / 100 / 71 |
+
+Third app, a theme-park planning app (Taiwan App Store, iPhone), 2026-11-30:
+
+| Field | Characters → light |
+|---|---|
+| Name | 11 red |
+| Subtitle | 12 red |
+| Promotional text | 28 green |
+| Description | 485 red |
+| Summary | Texts 20% · Visuals 64% · Details 38% (no ratings, Apple Watch red) · Overall 39 |
+
+The three summaries pin the weights in section 4: text weights from 40 / 50 / 20, the ratings
+weight from 38, and the group weights from 70 / 73 / 39.
 
 When AppTweak shows a light or a score that disagrees with the script, add the data point to this
 table and adjust `aso_score.py` and section 3 together. Once Google Play has measured data, drop
