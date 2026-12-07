@@ -61,6 +61,10 @@ Fixes, in order of payoff:
 
 Report in the PR: per endpoint, sequential trips before → after, and measured uncached seconds after deploy.
 
+## Keep a log (lessons learned)
+
+Each project keeps `docs/latency.md`: a table with date, change (PR), endpoint, before, after, network baseline (404), where the Worker ran (`cf-placement`), and a note, plus a short "what we learned" list. After every change to a read path or every release, measure in production and **append a row; never edit old rows**. Read it before designing a new endpoint: it holds the real numbers for this stack.
+
 ## Don'ts
 
 - Don't blame data size before measuring: 10k–100k rows with indexes is milliseconds.
