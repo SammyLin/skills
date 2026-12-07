@@ -24,6 +24,7 @@
 | [`mobile-cert-pinning`](skills/mobile-cert-pinning/) | 幫連自家後台的 iOS 和 Android App 做憑證綁定：綁憑證供應商可能用的所有根憑證（附 Cloudflare 清單），兩個平台共用一份清單；檢查腳本會抓出兩邊不一致、debug-overrides 的陷阱和快到期，每天核對線上憑證鏈，上架前一定做錯誤公鑰測試。也能檢查現有的 App。 | 自己寫的 |
 | [`aso-score`](skills/aso-score/) | 照 AppTweak ASO Score 的邏輯幫 App Store 或 Google Play 商店頁打分數：每個項目亮紅黃綠燈，算出文字、視覺、細節子分數和總分（和 AppTweak 差不到 3 分），列出最值得改的三項並重算改完的分數，也檢查關鍵字欄位。 | 自己寫的 |
 | [`app-store-release`](skills/app-store-release/) | iOS 統一發版流程（GitHub Actions）：合併進主線就發 TestFlight，打 `vX.Y` 標籤才送審。建置號用提交數，商店文字放在 repo、透過 App Store Connect API 寫入，送審前檢查沒過就不寫任何東西；只讀試跑在版本審核中也能安全使用。 | 自己寫的 |
+| [`api-latency`](skills/api-latency/) | 讓使用者等的每個請求都在 1 秒內：找出時間花在哪（距離 × 接連查詢次數，很少是資料太多），後端與 App 的改法，附 Cloudflare Workers + D1 的來回次數量測工具。 | 自己寫的 |
 
 ### 成品範例
 

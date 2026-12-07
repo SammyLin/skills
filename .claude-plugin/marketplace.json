@@ -8,10 +8,11 @@
   "plugins": [
     {
       "name": "agent-skills",
-      "description": "brand-design-system, store-screenshots, humanizer-zh, grill-me, peer-review, correct, web-validate, mobile-app-design, mobile-layout-stability, mobile-analytics, aso-score and app-store-release (my own), humanizer, ip-as-logo, and the taste-skill classics for frontend art direction.",
+      "description": "brand-design-system, store-screenshots, humanizer-zh, grill-me, peer-review, correct, web-validate, mobile-app-design, mobile-layout-stability, mobile-analytics, aso-score, app-store-release and api-latency (my own), humanizer, ip-as-logo, and the taste-skill classics for frontend art direction.",
       "version": "0.1.0",
       "source": "./",
       "skills": [
+        "./skills/api-latency",
         "./skills/app-store-release",
         "./skills/aso-score",
         "./skills/brand-design-system",
@@ -57,7 +58,9 @@
         "android",
         "mobile",
         "analytics",
-        "tracking"
+        "tracking",
+        "performance",
+        "backend"
       ],
       "homepage": "https://github.com/SammyLin/skills",
       "repository": "https://github.com/SammyLin/skills"
