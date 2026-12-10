@@ -25,7 +25,7 @@
 | [`aso-score`](skills/aso-score/) | 照 AppTweak ASO Score 的邏輯幫 App Store 或 Google Play 商店頁打分數：每個項目亮紅黃綠燈，算出文字、視覺、細節子分數和總分（和 AppTweak 差不到 3 分），列出最值得改的三項並重算改完的分數，也檢查關鍵字欄位。 | 自己寫的 |
 | [`app-store-release`](skills/app-store-release/) | iOS 統一發版流程（GitHub Actions）：合併進主線就發 TestFlight，打 `vX.Y` 標籤才送審。建置號用提交數，商店文字放在 repo、透過 App Store Connect API 寫入，送審前檢查沒過就不寫任何東西；只讀試跑在版本審核中也能安全使用。 | 自己寫的 |
 | [`api-latency`](skills/api-latency/) | 讓使用者等的每個請求都在 1 秒內：找出時間花在哪（距離 × 接連查詢次數，很少是資料太多），後端與 App 的改法，附 Cloudflare Workers + D1 的來回次數量測工具。 | 自己寫的 |
-| [`web-product-design`](skills/web-product-design/) | 讓資料量大的 web 應用（儀表板、可觀測性、內部工具）像一個產品又夠彈性：每頁底下同一層查詢、內建頁就是可複製的儀表板、每種狀態都設計（骨架、首次同步、沒資料不是 0、白話錯誤）、說明收進 ⓘ、數字一致、快取、整合流程，再用獨立 PM 審查一輪輪打分到 8 分。 | 自己寫的 |
+| [`internal-platform-design`](skills/internal-platform-design/) | 給很多服務串接進來的內部平台（OpenObserve、Grafana、Langfuse 那類），不是一般消費者網站：服務是第一個維度（服務清單、別名規則、接入路徑）、標準推送與拉取整合、每頁底下同一層查詢、內建頁就是可複製的儀表板、每種狀態都設計（首次同步、沒資料不是 0、白話錯誤）、數字一致，再用獨立 PM 審查一輪輪打分到 8 分。 | 自己寫的 |
 
 ### 成品範例
 
