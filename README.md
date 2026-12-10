@@ -26,6 +26,7 @@ Documented in English and Traditional Chinese; they answer in the language you w
 | [`aso-score`](skills/aso-score/) | Scores an App Store or Google Play listing like AppTweak's ASO Score: red/yellow/green per element, Texts / Visuals / Details sub-scores and the overall score (within about 3 points of AppTweak), the three fixes worth the most with the score recomputed after each, and keyword-field checks. | Mine |
 | [`app-store-release`](skills/app-store-release/) | One iOS release flow on GitHub Actions: merge into main ships TestFlight, a `vX.Y` tag submits for review. Commit-count build numbers, store text in the repo written through the App Store Connect API, pre-submit checks that stop before any write, and a read-only rehearsal that is safe even while a version is in review. | Mine |
 | [`api-latency`](skills/api-latency/) | Keeps every request a person waits for under one second: finds where the time goes (distance × queries in a row, rarely data size), backend and app rules that fix it, and a round-trip counter for Cloudflare Workers + D1. | Mine |
+| [`web-product-design`](skills/web-product-design/) | Makes a data-heavy web app (dashboards, observability, internal tools) feel like a product and stay flexible: one query layer under every page, built-in pages as copyable dashboards, every state designed (skeletons, first sync, no data vs zero, plain errors), metadata in ⓘ, honest numbers, caching, integrations, and independent PM review rounds scored until 8/10. | Mine |
 
 ### What they make
 
