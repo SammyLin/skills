@@ -6,6 +6,8 @@
 
 外觀會先提兩到三個方向，每個都附 token 和一張畫好的首頁，由你挑。它會避開被用到爛的預設風格（暖米白底配陶土橘、襯線標題配無襯線內文的安靜雜誌風、紫藍漸層），`palette_check.py` 會把主題檔裡這類顏色抓出來。
 
+畫面依資料自動決定版面，而不是照理想資料畫（[adaptive-ui.md](adaptive-ui.md)）：未知的值保留欄位並提供補資料的入口，確定沒有的才拿掉，選填資訊有才顯示，歷史資料夠多才畫趨勢圖，全部用一張狀態矩陣驗收。
+
 畫面做好之後，搭配 [`mobile-layout-stability`](../mobile-layout-stability/) 檢查畫面跳動。
 
 在 Claude Code 裡用 `/mobile-app-design`，或直接說「幫這個 App 做設計」「給它自己的風格」。
