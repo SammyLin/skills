@@ -7,9 +7,10 @@ description: >-
   motion, copy, bad-network behaviour (offline, slow, server errors, cache-first), accessibility
   and platform adaptation (Apple HIG, Material 3). Use when
   designing, redesigning or reviewing an app's UI, giving an app its own look, starting the
-  Android version of an iOS app (or the reverse), or when the user mentions app design,
-  設計 App, 畫面設計, 改版, 換風格, design system, 網路不好, 離線, 斷網, offline, or asks for iOS /
-  Android design best practices.
+  Android version of an iOS app (or the reverse), when records differ in how complete they are
+  (unknown vs missing values, thin history, one source vs two), or when the user mentions app
+  design, 設計 App, 畫面設計, 改版, 換風格, design system, adaptive UI, 自適應版面, 資料不完整,
+  網路不好, 離線, 斷網, offline, or asks for iOS / Android design best practices.
 ---
 
 # mobile-app-design
@@ -71,8 +72,15 @@ state below. A screen is not done until each is drawn in the same frame:
 | Empty | Same header and controls; one line on why and what to do. |
 | Error / offline / slow | Keep cached content; one line on what failed, with retry. Never shown as Empty. See step 8. |
 | Partial | Each async block has its own placeholder; one slow block never holds the page. |
+| Data shapes | Unknown, does-not-apply, zero, one-point and long histories each have a rule; see below. |
 | First run / permission | Explain the value before the system prompt. |
 | Large text, dark, Reduce Motion | Checked, not assumed. |
+
+**Adaptive UI.** Design from real records, not the ideal one. Layout is chosen by rules from
+the data (unknown keeps its slot with a way to fill it, confirmed-absent removes it, optional
+facts collapse, charts only when the history says something), never by a layout for one odd
+record. Write the rules and a state matrix with a preview per row:
+[adaptive-ui.md](adaptive-ui.md).
 
 ## 6. Interaction, motion, copy
 
@@ -152,7 +160,7 @@ every screen once they are built.
 
 - Screenshot every changed screen: loaded, loading (a debug flag that holds requests, e.g.
   `-holdLoading YES`), empty, error, offline with and without cache, slow (step 8's `-netSim`),
-  largest text, dark. Look at each one yourself.
+  largest text, dark, and each row of the adaptive-UI state matrix. Look at each one yourself.
 - `python3 <this skill>/palette_check.py <theme files>` exits 0, or DESIGN.md records that the
   owner chose the flagged colour.
 
