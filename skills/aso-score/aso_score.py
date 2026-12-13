@@ -18,7 +18,7 @@ listing.json (omit a key, or set it to null, when it could not be read; it is th
       "preview_videos": 0,               # iOS preview videos / Play promo video (0 or 1)
       "feature_graphic": true,           # Android only
       "size_mb": 132.6,
-      "rating": 4.93,
+      "rating": 4.93,                    # no ratings yet: "rating": null, "rating_count": 0
       "rating_count": 14,
       "last_update": "2026-11-16"        # YYYY-MM-DD
     }
@@ -61,8 +61,8 @@ def details(listing, today):
     if listing.get("size_mb") is not None:
         size = listing["size_mb"]
         out["size"] = (GREEN if size <= 200 else YELLOW, f"{size} MB")
-    if listing.get("rating") is not None:
-        r, c = listing["rating"], listing.get("rating_count") or 0
+    if listing.get("rating") is not None or listing.get("rating_count") is not None:
+        r, c = listing.get("rating") or 0, listing.get("rating_count") or 0
         light = GREEN if c and r >= 4.0 else YELLOW if c and r >= 3.0 else RED
         out["ratings"] = (light, f"{r} avg, {c} ratings")
     if listing.get("last_update"):
@@ -85,7 +85,7 @@ def score(listing, today=None):
         texts["name"] = (l, f"{n}/30 chars")
     if ios:
         if has("subtitle"):
-            l, n = text_light(listing["subtitle"], 26)
+            l, n = text_light(listing["subtitle"], 26, red_max=12)
             texts["subtitle"] = (l, f"{n}/30 chars")
         if has("promo_text"):
             l, n = text_light_empty_yellow(listing["promo_text"])
@@ -94,7 +94,7 @@ def score(listing, today=None):
         l, n = text_light(listing["short_description"], 64)
         texts["short_description"] = (l, f"{n}/80 chars")
     if has("description"):
-        l, n = text_light(listing["description"], 1000)
+        l, n = text_light(listing["description"], 1000, red_max=500)
         texts["description"] = (l, f"{n}/4000 chars")
 
     if has("screenshots"):
@@ -112,18 +112,24 @@ def score(listing, today=None):
     weights = ({"screenshots": 0.64, "preview_video": 0.36} if ios else
                {"screenshots": 0.5, "promo_video": 0.25, "feature_graphic": 0.25})
 
-    def mean(group):
-        return round(100 * sum(v[0] for v in group.values()) / len(group)) if group else None
+    # Weights fitted to AppTweak on three apps (see SKILL.md, Calibration): every sub-score matches,
+    # the overall score within 1 point.
+    text_w = ({"name": 0.2, "subtitle": 0.4, "promo_text": 0.2, "description": 0.2} if ios else
+              {"name": 0.3, "short_description": 0.4, "description": 0.3})
+    detail_w = {"size": 0.19, "ratings": 0.62, "versions": 0.19}
 
-    def weighted(group):
+    def weighted(group, w):
         if not group:
             return None
-        w = sum(weights[k] for k in group)
-        return round(100 * sum(v[0] * weights[k] for k, v in group.items()) / w)
+        total = sum(w[k] for k in group)
+        return round(100 * sum(v[0] * w[k] for k, v in group.items()) / total)
 
-    subs = {"texts": mean(texts), "visuals": weighted(visuals), "details": mean(det)}
-    known = [v for v in subs.values() if v is not None]
-    overall = round(sum(known) / len(known)) if known else None
+    subs = {"texts": weighted(texts, text_w), "visuals": weighted(visuals, weights),
+            "details": weighted(det, detail_w)}
+    group_w = {"texts": 0.34, "visuals": 0.27, "details": 0.39}
+    known = {k: v for k, v in subs.items() if v is not None}
+    overall = (round(sum(v * group_w[k] for k, v in known.items()) / sum(group_w[k] for k in known))
+               if known else None)
 
     checks = []
     if ios and has("keywords") and listing["keywords"]:
