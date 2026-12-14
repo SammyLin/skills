@@ -1,6 +1,9 @@
 ---
 name: api-latency
 description: Keep every user-visible API call under 1 second. Use when designing or changing a backend endpoint (Cloudflare Workers + D1 or any server with a database), when a mobile/web app adds a call to the backend, when a screen "feels slow" / "點每一個東西都很慢" / "開很慢", or before opening a PR that touches a read path. Covers the budget, how to measure where the time goes (network vs database round trips), and the fixes that worked (Smart Placement, parallel queries, batching, edge cache, app-side cache and prefetch).
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # API latency: 1 second is the ceiling

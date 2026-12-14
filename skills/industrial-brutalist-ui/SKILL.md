@@ -2,6 +2,10 @@
 name: industrial-brutalist-ui
 description: "Classic style skill, opt-in: it runs only when called by name. A hard mechanical look with Swiss type, rigid grids, extreme scale contrast and utilitarian colour."
 disable-model-invocation: true
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/Leonxlnx/taste-skill-classics (MIT)"
 ---
 
 # SKILL: Industrial Brutalism & Tactical Telemetry UI

@@ -8,6 +8,9 @@ description: >-
   (NSURLErrorDomain -1200/-1202, "Pin verification failed", SSLHandshakeException, Proxyman
   "999 Error"). Also for NSPinnedDomains, network_security_config.xml, pin-set, debug-overrides,
   抓包, 憑證綁定, SSL pinning, 中間人.
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # mobile-cert-pinning

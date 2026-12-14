@@ -11,6 +11,9 @@ description: >-
   (unknown vs missing values, thin history, one source vs two), or when the user mentions app
   design, 設計 App, 畫面設計, 改版, 換風格, design system, adaptive UI, 自適應版面, 資料不完整,
   網路不好, 離線, 斷網, offline, or asks for iOS / Android design best practices.
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # mobile-app-design

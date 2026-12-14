@@ -7,6 +7,9 @@ description: >-
   Texts / Visuals / Details sub-scores and the overall score, and ranks the fixes by how much they
   raise it. Works on a live store URL, an App ID or package name, or draft copy. Also for "ASO
   score", "AppTweak score", "is my listing optimized", ASO 分數, 商店頁優化, 上架文案檢查.
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # aso-score

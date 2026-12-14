@@ -2,6 +2,10 @@
 name: design-taste-frontend-v2-experimental
 description: "The single-file, dial-driven taste-skill that was the default before v2, kept for projects that depend on its exact behaviour. Opt-in: it runs only when called by name."
 disable-model-invocation: true
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/Leonxlnx/taste-skill-classics (MIT)"
 ---
 
 # tasteskill: Anti-Slop Frontend Skill

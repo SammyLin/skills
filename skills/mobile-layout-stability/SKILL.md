@@ -7,6 +7,9 @@ description: >-
   every screen, fixes the cause, proves it with loading-vs-loaded screenshots and shift_check.py.
   Use when the user mentions layout shift, layout stability, skeleton screens, 畫面跳動, 版面穩定,
   載入閃一下, 跳一下, scroll jumping, "the list jumps", or "things move when it loads".
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # mobile-layout-stability

@@ -1,6 +1,9 @@
 ---
 name: brand-design-system
 description: Create or refine a product brand identity and turn an approved logo into a reusable, implementation-ready design system for apps and websites. Use for product discovery, logo concepts, wordmarks, mascots, reusable product illustrations, brand guidelines, UI foundations, design tokens, and HTML design-system packages. Do not redesign an approved identity without permission.
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # Brand Design System

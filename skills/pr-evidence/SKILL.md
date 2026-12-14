@@ -8,6 +8,9 @@ description: >-
   a record). Use whenever a PR needs proof, screenshots or a GIF ("附 GIF",
   "PR 要有截圖", "錄一下", "record a GIF", "add screenshots to the PR"), and before opening a PR
   for a UI change.
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # pr-evidence
