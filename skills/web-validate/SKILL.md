@@ -7,6 +7,9 @@ description: >-
   whenever a change has to be checked, screenshotted or accepted on a web page ("web validate",
   "check it on dev", "dev 驗證", "上 dev 看", "拍 dev 截圖"), and before ever saying a login is
   impossible.
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # web-validate

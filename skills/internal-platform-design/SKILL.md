@@ -11,6 +11,9 @@ description: >-
   should feel like a product / 像 OpenObserve / 要很彈性 / 讓多個服務串接, when its pages look
   broken, frozen or noisy, or before a PM review. Not for consumer web apps, marketing sites or
   single-purpose CRUD tools.
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # internal-platform-design

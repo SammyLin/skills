@@ -1,6 +1,10 @@
 ---
 name: ip-as-logo
 description: Generate extremely simple, cute, personified square character images with rounded heavy forms, two purposeful character colors, one solid background color, and a dominant lower-left composition. Use when creating an animal, creature, robot, ghost, plant, object, or other character image, including when the agent should infer three product-relevant directions and propose six independent candidates for approval.
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/s1dashu/ip-as-logo-skill (MIT)"
 ---
 
 # IP as Logo

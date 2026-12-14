@@ -13,6 +13,10 @@ description: >-
   style by name.
 user-invocable: true
 argument-hint: "[App Store URL | screenshots folder | 'translate <locale>']"
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/adamlyttleapps/claude-skill-aso-appstore-screenshots (MIT)"
 ---
 
 # Store screenshots

@@ -2,6 +2,10 @@
 name: high-end-visual-design
 description: "Classic style skill, opt-in: it runs only when called by name. A calm, polished look with soft contrast, generous whitespace and spring motion."
 disable-model-invocation: true
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/Leonxlnx/taste-skill-classics (MIT)"
 ---
 
 # Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)

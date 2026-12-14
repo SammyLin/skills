@@ -17,6 +17,8 @@ allowed-tools:
   - Grep
   - Glob
   - AskUserQuestion
+metadata:
+  version: "2.5.1"
 ---
 
 # Humanizer: Remove AI Writing Patterns

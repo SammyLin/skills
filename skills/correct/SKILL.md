@@ -7,6 +7,10 @@ description: >-
   rule table of what enforces each rule. Use for /correct, when the user says agents keep making
   the same mistake, or right after the user corrects you for something a rule already covered.
 disable-model-invocation: true
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/cursor/plugins (MIT)"
 ---
 
 # Correct

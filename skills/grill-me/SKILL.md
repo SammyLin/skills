@@ -6,6 +6,10 @@ description: >-
   the consequences of each answer, and recording the big decisions as docs (an ADR, glossary terms)
   as they are made. Use when the user says "grill me", wants a plan challenged before building, or
   asks to think a design through.
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/mattpocock/skills (MIT)"
 ---
 
 # Grill me

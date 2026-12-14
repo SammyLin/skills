@@ -8,6 +8,9 @@ description: >-
   Also when a submit job attached the wrong build, a build number collides ("bundle version must be
   higher"), What's New was forgotten, or a release has to be tested while a version is in review.
   發版流程, 送審, 打標籤送審, 合併就發 TestFlight, build 號, 新功能說明, release flow, submit for review.
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # app-store-release

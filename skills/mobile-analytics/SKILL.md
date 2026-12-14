@@ -12,6 +12,10 @@ description: >-
   dashboard, or when the user mentions 埋點, 事件追蹤, tracking plan, Firebase Analytics, GA4,
   DebugView, BigQuery export, Looker Studio, DAU, retention, funnel, 留存, 轉換漏斗, or "what
   should we track".
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/Accoil/product-tracking-skills (MIT)"
 ---
 
 # mobile-analytics

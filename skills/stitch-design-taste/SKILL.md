@@ -2,6 +2,10 @@
 name: stitch-design-taste
 description: "Classic skill for Google Stitch, opt-in: it runs only when called by name. Writes an agent-friendly DESIGN.md with strict type, colour and layout rules."
 disable-model-invocation: true
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/Leonxlnx/taste-skill-classics (MIT)"
 ---
 
 # Stitch Design Taste — Semantic Design System Skill

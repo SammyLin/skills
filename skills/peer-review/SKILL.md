@@ -7,6 +7,10 @@ description: >-
   as the reviewer: Antigravity first, then Codex or Claude (whichever you are not), your own fresh
   sub-agents only as a fallback. Use when the user wants to review a branch, a PR or
   work-in-progress changes, asks to "review since X", or wants a second model to check the work.
+license: MIT
+metadata:
+  version: "1.0.0"
+  upstream: "github.com/mattpocock/skills (MIT)"
 ---
 
 # Peer review
